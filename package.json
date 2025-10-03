@@ -1,0 +1,45 @@
+{
+  "name": "typescript-user-api",
+  "version": "1.0.0",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/server.js",
+    "build": "tsc",
+    "typeorm:sync": "tsx ./node_modules/typeorm/cli.js -d src/shared/config/data-source.ts migration:run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sofialeals/typescript-user-api.git"
+  },
+  "author": "Sofia Leal",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/sofialeals/typescript-user-api/issues"
+  },
+  "homepage": "https://github.com/sofialeals/typescript-user-api#readme",
+  "description": "",
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "dotenv": "^17.2.2",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.16.3",
+    "reflect-metadata": "^0.2.2",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1",
+    "typeorm": "^0.3.27",
+    "zod": "^4.1.11"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/express": "^5.0.3",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^24.5.2",
+    "@types/swagger-jsdoc": "^6.0.4",
+    "@types/swagger-ui-express": "^4.1.8",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.2"
+  }
+}

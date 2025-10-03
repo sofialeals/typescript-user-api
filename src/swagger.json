@@ -1,0 +1,195 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "TypeScript User API",
+    "version": "1.0.0",
+    "description": "API RESTful para gerenciamento de usuários, com autenticação JWT"
+  },
+  "servers": [
+    { "url": "http://localhost:3000/" }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "paths": {
+    "/users": {
+      "post": {
+        "summary": "Cria um usuário",
+        "tags": ["Users"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["name", "email", "password"],
+                "properties": {
+                  "name": { "type": "string", "example": "Sofia Leal" },
+                  "email": { "type": "string", "example": "sofia@email.com" },
+                  "password": { "type": "string", "example": "senha123" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Usuário criado" },
+          "400": { "description": "Dados inválidos" },
+          "409": { "description": "Email já cadastrado" }
+        }
+      },
+      "get": {
+        "summary": "Lista usuários",
+        "tags": ["Users"],
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Lista retornada" },
+          "401": { "description": "Token ausente ou inválido" }
+        }
+      }
+    },
+    "/users/{id}": {
+      "get": {
+        "summary": "Busca usuário por ID",
+        "tags": ["Users"],
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": { "description": "Usuário encontrado" },
+          "400": { "description": "ID inválido" },
+          "404": { "description": "Não encontrado" },
+          "401": { "description": "Token ausente ou inválido" }
+        }
+      },
+      "put": {
+        "summary": "Atualiza usuário",
+        "tags": ["Users"],
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string" },
+                  "email": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Atualizado" },
+          "400": { "description": "Dados inválidos" },
+          "404": { "description": "Não encontrado" },
+          "409": { "description": "Email já cadastrado" },
+          "401": { "description": "Token ausente ou inválido" }
+        }
+      },
+      "delete": {
+        "summary": "Deleta usuário",
+        "tags": ["Users"],
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "204": { "description": "Deletado" },
+          "404": { "description": "Não encontrado" },
+          "400": { "description": "ID inválido" },
+          "401": { "description": "Token ausente ou inválido" }
+        }
+      }
+    },
+    "/users/{id}/password": {
+      "patch": {
+        "summary": "Atualiza senha",
+        "tags": ["Users"],
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["currentPassword", "password"],
+                "properties": {
+                  "currentPassword": { "type": "string" },
+                  "password": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Senha alterada" },
+          "400": { "description": "Senha inválida" },
+          "401": { "description": "Token ausente ou inválido" },
+          "404": { "description": "Usuário não encontrado" }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "summary": "Login de usuário",
+        "tags": ["Authorization"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["email", "password"],
+                "properties": {
+                  "email": { "type": "string", "example": "sofia@email.com" },
+                  "password": { "type": "string", "example": "senha123" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Login bem-sucedido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "token": { "type": "string", "example": "jwt.token.aqui" },
+                    "user": {
+                      "type": "object",
+                      "properties": {
+                        "id": { "type": "integer", "example": 1 },
+                        "name": { "type": "string", "example": "Sofia Leal" },
+                        "email": { "type": "string", "example": "sofia@email.com" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "description": "Senha incorreta ou token inválido" },
+          "404": { "description": "Email não cadastrado" },
+          "400": { "description": "Dados inválidos" }
+        }
+      }
+    }
+  }
+}
