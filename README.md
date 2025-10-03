@@ -29,7 +29,7 @@ API RESTful para gerenciamento de usuários, com autenticação JWT, escrita em 
 **Clonar repositório e entrar na pasta do projeto**
 
 ```bash
-  git clone https://github.com/sofialeals typescript-user-api.git
+  git clone https://github.com/sofialeals/typescript-user-api.git
 
   cd typescript-user-api
 ```
